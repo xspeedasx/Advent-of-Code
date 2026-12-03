@@ -85,10 +85,6 @@ public class Day02(ITestOutputHelper output)
             .Select(g => new { g.Key, g.ToArray().Length })
             .ToArray();
 
-        // foreach (var programCount in programCounts)
-        // {
-        //     Console.WriteLine($"Key: {programCount.Key}, L: {programCount.Length}");
-        // }
         while (programCounts.Length > 0)
         {
             var furthest = programCounts.MaxBy(pc => CalcDist(pc.Key, current));
