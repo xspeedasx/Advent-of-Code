@@ -56,7 +56,7 @@ public class Day01(ITestOutputHelper output)
     [Fact]
     public void Part2()
     {
-        Assert.Equal(0, Part2Solve(Input));
+        Assert.Equal(27766011, Part2Solve(Input));
     }
 
     private static int Part1Solve(string[] input)
