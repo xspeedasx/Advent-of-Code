@@ -20,19 +20,19 @@ public class Day05(ITestOutputHelper output)
     [Fact]
     public void Part1()
     {
-        output.WriteLine(Part1Solve(Input).ToString());
+        Assert.Equal(14502, Part1Solve(Input));
     }
 
     [Fact]
     public void Part2Test()
     {
-        Assert.Equal(0, Part2Solve(TestInput));
+        Assert.Equal(35332647, Part2Solve(TestInput));
     }
 
     [Fact]
     public void Part2()
     {
-        output.WriteLine(Part2Solve(Input).ToString());
+        Assert.Equal(41934935, Part2Solve(Input));
     }
 
     private long Part1Solve(string input)
@@ -70,7 +70,7 @@ public class Day05(ITestOutputHelper output)
 
         foreach (var buttonSet in sets)
         {
-            var result = 0L;
+            var result = 0;
             foreach (var buttonId in buttonSet)
             {
                 result = buttons[buttonId].Process(result);
@@ -86,7 +86,29 @@ public class Day05(ITestOutputHelper output)
 
     private static int Part2Solve(string input)
     {
-        throw new NotImplementedException();
+        var buttons = input.Split(" ", StringSplitOptions.RemoveEmptyEntries)
+            .Select(m => new Button(m[1..^1]))
+            .ToArray();
+        var queue = new Queue<int>([0]);
+        var visited = new HashSet<int>();
+
+        while (queue.Any())
+        {
+            var x = queue.Dequeue();
+            foreach (var button in buttons)
+            {
+                var next = button.Process(x);
+                if (next >= 10000)
+                    continue;
+                
+                if (visited.Add(next))
+                {
+                    queue.Enqueue(next);
+                }
+            }
+        }
+
+        return visited.Sum();
     }
 
     enum ButtonType
@@ -140,7 +162,7 @@ public class Day05(ITestOutputHelper output)
             Number = int.Parse(value);
         }
 
-        public long Process(long input)
+        public int Process(int input)
         {
             switch (Type)
             {
@@ -149,11 +171,11 @@ public class Day05(ITestOutputHelper output)
                 case ButtonType.MUL:
                     return input * Number!.Value;
                 case ButtonType.DIV:
-                    return (long)(input / Number!.Value);
+                    return (int)(input / Number!.Value);
                 case ButtonType.REP:
-                    return long.Parse(input.ToString().Replace(Number.ToString()!, Number2!.ToString()!));
+                    return int.Parse(input.ToString().Replace(Number.ToString()!, Number2!.ToString()!));
                 case ButtonType.OCT:
-                    return long.Parse(Convert.ToString(input, 8));
+                    return int.Parse(Convert.ToString(input, 8));
                 case ButtonType.BSP:
                     return input / 10;
             }
